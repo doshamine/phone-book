@@ -1,4 +1,44 @@
 package ru.netology;
 
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+
 public class PhoneBookTest {
+    private static PhoneBook phoneBook;
+
+    @BeforeEach
+    public void setUp() {
+        phoneBook = new PhoneBook();
+    }
+
+    @Test
+    @DisplayName("Добавление одного номера в телефонную книгу")
+    public void givenNameAndPhone_whenAdd_thenReturnOne() {
+        String name = "Иван Петров";
+        String phone = "+7(913)245-67-89";
+        int expectedPhonesAmount = 1;
+
+        int phonesAmount = phoneBook.add(name, phone);
+
+        Assertions.assertEquals(expectedPhonesAmount, phonesAmount);
+    }
+
+    @Test
+    @DisplayName("Добавление двух номеров в телефонную книгу")
+    public void givenTwoNamesAndPhones_whenAdd_thenReturnCorrectAmounts() {
+        String name1 = "Иван Петров";
+        String phone1 = "+7(913)245-67-89";
+        String name2 = "Мария Волкова";
+        String phone2 = "+7(906)333‑33‑33";
+        int firstExpectedPhonesAmount = 1;
+        int secondExpectedPhonesAmount = 2;
+
+        int firstPhonesAmount = phoneBook.add(name1, phone1);
+        int secondPhonesAmount = phoneBook.add(name2, phone2);
+
+        Assertions.assertEquals(firstExpectedPhonesAmount, firstPhonesAmount);
+        Assertions.assertEquals(secondExpectedPhonesAmount, secondPhonesAmount);
+    }
 }
