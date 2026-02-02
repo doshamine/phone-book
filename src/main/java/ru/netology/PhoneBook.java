@@ -10,4 +10,8 @@ public class PhoneBook {
         phoneBook.put(name, phone);
         return phoneBook.size();
     }
+
+    public String findByPhone(String phone) {
+        return null;
+    }
 }

@@ -41,4 +41,29 @@ public class PhoneBookTest {
         Assertions.assertEquals(firstExpectedPhonesAmount, firstPhonesAmount);
         Assertions.assertEquals(secondExpectedPhonesAmount, secondPhonesAmount);
     }
+
+    @Test
+    @DisplayName("Поиск номера по имени")
+    public void givenPhone_whenFindByPhone_thenReturnName() {
+        String name = "Иван Петров";
+        String phone = "+7(913)245-67-89";
+        phoneBook.add(name, phone);
+
+        String returnedName = phoneBook.findByPhone(phone);
+
+        Assertions.assertEquals(name, returnedName);
+    }
+
+    @Test
+    @DisplayName("При поиске по несуществующему имени возвращается пустая строка")
+    public void givenNonExistentPhone_whenFindByPhone_thenReturnEmptyString() {
+        String name = "Иван Петров";
+        String phone = "+7(913)245-67-89";
+        phoneBook.add(name, phone);
+        String nonExistentPhone = "+7(906)333‑33‑33";
+
+        String returnedName = phoneBook.findByPhone(nonExistentPhone);
+
+        Assertions.assertEquals("", returnedName);
+    }
 }
