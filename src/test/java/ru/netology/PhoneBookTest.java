@@ -5,6 +5,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
+import java.util.List;
+
 public class PhoneBookTest {
     private static PhoneBook phoneBook;
 
@@ -90,5 +93,20 @@ public class PhoneBookTest {
         String returnedPhone = phoneBook.findByName(nonExistentName);
 
         Assertions.assertEquals("", returnedPhone);
+    }
+
+    @Test
+    @DisplayName("Имена выводятся в алфавитном порядке")
+    public void whenPrintAllNames_thenReturnSortedNames() {
+        phoneBook.add("Петров Иван", "+7(913)245-67-89");
+        phoneBook.add("Волкова Мария", "+7(954)333-33-33");
+        phoneBook.add("Иванов Петр", "+7(903)444-44-44");
+        List<String> namesExpected = Arrays.asList(
+            "Волкова Мария", "Иванов Петр", "Петров Иван"
+        );
+
+        List<String> names = phoneBook.printAllNames();
+
+        Assertions.assertEquals(namesExpected, names);
     }
 }
