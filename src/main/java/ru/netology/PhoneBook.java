@@ -19,4 +19,8 @@ public class PhoneBook {
         }
         return "";
     }
+
+    public String findByName(String name) {
+        return null;
+    }
 }

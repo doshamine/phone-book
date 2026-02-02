@@ -43,7 +43,7 @@ public class PhoneBookTest {
     }
 
     @Test
-    @DisplayName("Поиск номера по имени")
+    @DisplayName("Поиск имени по телефону")
     public void givenPhone_whenFindByPhone_thenReturnName() {
         String name = "Иван Петров";
         String phone = "+7(913)245-67-89";
@@ -55,7 +55,7 @@ public class PhoneBookTest {
     }
 
     @Test
-    @DisplayName("При поиске по несуществующему имени возвращается пустая строка")
+    @DisplayName("При поиске по несуществующему номеру возвращается пустая строка")
     public void givenNonExistentPhone_whenFindByPhone_thenReturnEmptyString() {
         String name = "Иван Петров";
         String phone = "+7(913)245-67-89";
@@ -65,5 +65,30 @@ public class PhoneBookTest {
         String returnedName = phoneBook.findByPhone(nonExistentPhone);
 
         Assertions.assertEquals("", returnedName);
+    }
+
+    @Test
+    @DisplayName("Поиск номера телефона по имени")
+    public void givenName_whenFindByName_thenReturnPhone() {
+        String name = "Иван Петров";
+        String phone = "+7(913)245-67-89";
+        phoneBook.add(name, phone);
+
+        String returnedPhone = phoneBook.findByName(name);
+
+        Assertions.assertEquals(phone, returnedPhone);
+    }
+
+    @Test
+    @DisplayName("При поиске по несуществующему имени возвращается пустая строка")
+    public void givenNonExistentName_whenFindByName_thenReturnEmptyString() {
+        String name = "Иван Петров";
+        String phone = "+7(913)245-67-89";
+        phoneBook.add(name, phone);
+        String nonExistentName = "Мария Волкова";
+
+        String returnedPhone = phoneBook.findByName(nonExistentName);
+
+        Assertions.assertEquals("", returnedPhone);
     }
 }
